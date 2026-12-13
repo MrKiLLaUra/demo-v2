@@ -15,6 +15,7 @@ import { Toaster } from '@/components/ui/sonner'
 import { PageTransition } from '@/components/page-transition'
 import { CookieBanner } from '@/components/cookie-banner'
 import { BLACK_FRIDAY_ACTIVE } from '@/lib/black-friday'
+import { CHRISTMAS_ACTIVE } from '@/lib/christmas'
 import './globals.css'
 
 const bebasNeue = Bebas_Neue({
@@ -64,7 +65,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className="dark">
-      <body className={`${bebasNeue.variable} ${barlow.variable} font-sans antialiased min-h-screen flex flex-col${BLACK_FRIDAY_ACTIVE ? ' pt-8' : ''}`}>
+      <body className={`${bebasNeue.variable} ${barlow.variable} font-sans antialiased min-h-screen flex flex-col${CHRISTMAS_ACTIVE || BLACK_FRIDAY_ACTIVE ? ' pt-8' : ''}`}>
         <FavoritesProvider>
           <LenisProvider>
             <SiteLoadingScreen />

@@ -7,6 +7,8 @@ import { ArrowRight, CheckCircle2 } from "lucide-react"
 import { HeroSection } from "@/components/home/hero-section"
 import { WhyUs } from "@/components/why-us"
 import { BLACK_FRIDAY_ACTIVE } from "@/lib/black-friday"
+import { CHRISTMAS_ACTIVE } from "@/lib/christmas"
+import { ChristmasDeals } from "@/components/christmas/christmas-deals"
 
 const WHY_ITEMS = [
   { label: "Inspected", desc: "Every car passes our 100-point check before listing." },
@@ -63,6 +65,8 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <HeroSection />
+
+      {CHRISTMAS_ACTIVE && <ChristmasDeals cars={allCars} />}
 
       {/* ── Black Friday ── */}
       {BLACK_FRIDAY_ACTIVE && saleCount > 0 && (

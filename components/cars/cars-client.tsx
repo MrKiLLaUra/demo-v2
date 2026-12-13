@@ -17,6 +17,7 @@ import {
 import { useFavorites } from "@/components/favorites-provider"
 import { cn } from "@/lib/utils"
 import { BLACK_FRIDAY_ACTIVE } from "@/lib/black-friday"
+import { CHRISTMAS_ACTIVE } from "@/lib/christmas"
 import { Heart, MessageCircle } from "lucide-react"
 import { CarLoadingScreen } from "@/components/car-loading-screen"
 
@@ -79,6 +80,11 @@ function CarCardItem({ car, onNavigate }: { car: Car; onNavigate: (car: Car) => 
           {car.black_friday === true && !isSold && BLACK_FRIDAY_ACTIVE && (
             <div className="absolute bottom-3 left-3 bg-black/80 text-primary text-[9px] tracking-[0.2em] font-semibold px-2.5 py-1 border border-primary/60">
               BLACK FRIDAY
+            </div>
+          )}
+          {CHRISTMAS_ACTIVE && hasSale && !isSold && (
+            <div className="absolute bottom-3 left-3 bg-black/80 text-[#ffc94d] text-[9px] tracking-[0.2em] font-semibold px-2.5 py-1 border border-[#ffc94d]/60">
+              CHRISTMAS DEAL
             </div>
           )}
           <div className="absolute top-3 right-3">
@@ -216,7 +222,11 @@ function FilterPanel({
   )
 }
 
-export function CarsClient({ initialCars, initialBlackFriday = false }: { initialCars: Car[]; initialBlackFriday?: boolean }) {
+// A car is a deal when it has a real sale price below its listed price.
+const isDealCar = (c: Car) =>
+  c.showPrice === true && c.price !== null && (c.sale_price ?? 0) > 0 && c.sale_price! < c.price!
+
+export function CarsClient({ initialCars, initialBlackFriday = false, initialDeals = false }: { initialCars: Car[]; initialBlackFriday?: boolean; initialDeals?: boolean }) {
   const router = useRouter()
   const [filters, setFilters] = useState<Filters>(DEFAULT)
   const [sortBy, setSortBy] = useState<SortOption>("year-new")
@@ -225,6 +235,7 @@ export function CarsClient({ initialCars, initialBlackFriday = false }: { initia
   const [sheetOpen, setSheetOpen] = useState(false)
   const [hideSold, setHideSold] = useState(true)
   const [bfOnly, setBfOnly] = useState(initialBlackFriday)
+  const [dealsOnly, setDealsOnly] = useState(initialDeals && CHRISTMAS_ACTIVE)
   const [reqForm, setReqForm] = useState({ name: "", phone: "", note: "" })
   const [reqSent, setReqSent] = useState(false)
   const [reqLoading, setReqLoading] = useState(false)
@@ -251,10 +262,11 @@ export function CarsClient({ initialCars, initialBlackFriday = false }: { initia
   // Apply the "hide sold" toggle on top of the current search results so it
   // takes effect instantly without re-running the search.
   const displayed = useMemo(
-    () => results.filter(c => (!hideSold || !isSoldCar(c)) && (!bfOnly || c.black_friday === true)),
-    [results, hideSold, bfOnly]
+    () => results.filter(c => (!hideSold || !isSoldCar(c)) && (!bfOnly || c.black_friday === true) && (!dealsOnly || isDealCar(c))),
+    [results, hideSold, bfOnly, dealsOnly]
   )
   const bfCount = useMemo(() => results.filter(c => c.black_friday === true && !isSoldCar(c)).length, [results])
+  const dealCount = useMemo(() => results.filter(c => isDealCar(c) && !isSoldCar(c)).length, [results])
   const soldCount = useMemo(() => results.filter(isSoldCar).length, [results])
 
   const doSearch = useCallback(() => {
@@ -355,6 +367,16 @@ export function CarsClient({ initialCars, initialBlackFriday = false }: { initia
                     <Switch id="black-friday" checked={bfOnly} onCheckedChange={setBfOnly} />
                     <Label htmlFor="black-friday" className="text-xs tracking-widest text-primary font-semibold cursor-pointer whitespace-nowrap">
                       BLACK FRIDAY DEALS{bfCount > 0 ? ` (${bfCount})` : ""}
+                    </Label>
+                  </div>
+                )}
+
+                {/* Christmas deals toggle */}
+                {CHRISTMAS_ACTIVE && (
+                  <div className="flex items-center gap-2">
+                    <Switch id="christmas-deals" checked={dealsOnly} onCheckedChange={setDealsOnly} />
+                    <Label htmlFor="christmas-deals" className="text-xs tracking-widest text-[#ffc94d] font-semibold cursor-pointer whitespace-nowrap">
+                      CHRISTMAS DEALS{dealCount > 0 ? ` (${dealCount})` : ""}
                     </Label>
                   </div>
                 )}

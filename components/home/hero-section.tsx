@@ -5,6 +5,8 @@ import Link from "next/link"
 import { gsap } from "gsap"
 import { ArrowRight } from "lucide-react"
 import { SITE_INTRO_REVEAL_EVENT } from "@/lib/site-intro"
+import { CHRISTMAS_ACTIVE } from "@/lib/christmas"
+import { Snowfall } from "@/components/christmas/snowfall"
 
 export function HeroSection() {
   const eyebrowRef = useRef<HTMLDivElement>(null)
@@ -65,6 +67,8 @@ export function HeroSection() {
 
       {/* Glow */}
       <div className="absolute top-1/3 left-1/4 w-[600px] h-[600px] bg-[radial-gradient(circle,rgba(227,31,43,0.06)_0%,transparent_65%)] pointer-events-none" />
+
+      {CHRISTMAS_ACTIVE && <Snowfall />}
 
       {/* Main content */}
       <div className="relative z-10 flex-1 flex items-center">

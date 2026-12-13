@@ -163,3 +163,22 @@
 .scrollbar-none::-webkit-scrollbar {
   display: none;
 }
+
+/* Christmas decorations — see lib/christmas.ts */
+@keyframes xmas-fall {
+  from { transform: translate3d(0, -2%, 0); }
+  50%  { transform: translate3d(18px, 49%, 0); }
+  to   { transform: translate3d(0, 100%, 0); }
+}
+
+@keyframes xmas-twinkle {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.4; }
+}
+
+.xmas-flake { animation: xmas-fall linear infinite; }
+.xmas-bulb  { animation: xmas-twinkle 2.4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-bulb { animation: none; }
+}

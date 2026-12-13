@@ -8,6 +8,9 @@ import { cn } from "@/lib/utils"
 import { useFavorites } from "@/components/favorites-provider"
 import { BlackFridayBanner } from "@/components/black-friday-banner"
 import { BLACK_FRIDAY_ACTIVE } from "@/lib/black-friday"
+import { CHRISTMAS_ACTIVE } from "@/lib/christmas"
+import { ChristmasBanner } from "@/components/christmas/christmas-banner"
+import { StringLights } from "@/components/christmas/string-lights"
 
 const LINKS = [
   { href: "/",         label: "Home" },
@@ -52,7 +55,8 @@ export function SiteNav() {
             : "bg-transparent"
         )}
       >
-        {BLACK_FRIDAY_ACTIVE && <BlackFridayBanner />}
+        {CHRISTMAS_ACTIVE ? <ChristmasBanner /> : BLACK_FRIDAY_ACTIVE && <BlackFridayBanner />}
+        {CHRISTMAS_ACTIVE && <StringLights />}
         <div className="max-w-[1320px] mx-auto px-6 md:px-8 h-16 md:h-18 flex items-center justify-between">
           {/* Logo */}
           <Link id="site-nav-logo" href="/" className="block relative overflow-hidden shrink-0" style={{ width: 200, height: 44 }}>
@@ -123,7 +127,7 @@ export function SiteNav() {
       <div
         className={cn(
           "fixed inset-0 z-40 bg-background flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)]",
-          BLACK_FRIDAY_ACTIVE ? "pt-24" : "pt-16",
+          CHRISTMAS_ACTIVE || BLACK_FRIDAY_ACTIVE ? "pt-24" : "pt-16",
           mobileOpen ? "translate-y-0 pointer-events-auto" : "-translate-y-full pointer-events-none"
         )}
       >

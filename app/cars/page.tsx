@@ -15,5 +15,5 @@ export default async function CarsPage({
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>
 }) {
   const [cars, params] = await Promise.all([fetchCars(), searchParams])
-  return <CarsClient initialCars={cars} initialBlackFriday={params.blackfriday === "1"} />
+  return <CarsClient initialCars={cars} initialBlackFriday={params.blackfriday === "1"} initialDeals={params.deals === "1"} />
 }
